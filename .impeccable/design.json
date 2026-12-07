@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T21:22:26+00:00",
+  "title": "Design System: Ahmet Akkoç Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "cyc-black": {
+        "role": "neutral",
+        "displayName": "Cyc Black",
+        "canonical": "oklch(12.3% 0.011 271)",
+        "tonalRamp": [
+          "oklch(15% 0.005 271)",
+          "oklch(26% 0.008 271)",
+          "oklch(38% 0.011 271)",
+          "oklch(49% 0.011 271)",
+          "oklch(61% 0.011 271)",
+          "oklch(72% 0.009 271)",
+          "oklch(84% 0.005 271)",
+          "oklch(95% 0.002 271)"
+        ]
+      },
+      "case-band": {
+        "role": "neutral",
+        "displayName": "Case Band Black",
+        "canonical": "oklch(14.1% 0.011 275)",
+        "tonalRamp": [
+          "oklch(15% 0.005 275)",
+          "oklch(26% 0.008 275)",
+          "oklch(38% 0.011 275)",
+          "oklch(49% 0.011 275)",
+          "oklch(61% 0.011 275)",
+          "oklch(72% 0.009 275)",
+          "oklch(84% 0.005 275)",
+          "oklch(95% 0.002 275)"
+        ]
+      },
+      "cue-rail-night": {
+        "role": "neutral",
+        "displayName": "Cue Rail Night",
+        "canonical": "oklch(13.6% 0.007 285)",
+        "tonalRamp": [
+          "oklch(15% 0.003 285)",
+          "oklch(26% 0.005 285)",
+          "oklch(38% 0.007 285)",
+          "oklch(49% 0.007 285)",
+          "oklch(61% 0.007 285)",
+          "oklch(72% 0.005 285)",
+          "oklch(84% 0.003 285)",
+          "oklch(95% 0.001 285)"
+        ]
+      },
+      "cobalt-horizon": {
+        "role": "primary",
+        "displayName": "Cobalt Horizon",
+        "canonical": "oklch(43.8% 0.203 266)",
+        "tonalRamp": [
+          "oklch(15% 0.087 266)",
+          "oklch(26% 0.153 266)",
+          "oklch(38% 0.203 266)",
+          "oklch(49% 0.203 266)",
+          "oklch(61% 0.203 266)",
+          "oklch(72% 0.161 266)",
+          "oklch(84% 0.095 266)",
+          "oklch(95% 0.029 266)"
+        ],
+        "note": "Lives in the cyclorama shader as linear vec3(0.012, 0.050, 0.520); the CSS no-WebGL stand-in uses #2747c9 and #0d1a55."
+      },
+      "dawn-rose": {
+        "role": "secondary",
+        "displayName": "Dawn Rose",
+        "canonical": "oklch(72.5% 0.115 15)",
+        "tonalRamp": [
+          "oklch(15% 0.049 15)",
+          "oklch(26% 0.087 15)",
+          "oklch(38% 0.115 15)",
+          "oklch(49% 0.115 15)",
+          "oklch(61% 0.115 15)",
+          "oklch(72% 0.092 15)",
+          "oklch(84% 0.054 15)",
+          "oklch(95% 0.016 15)"
+        ],
+        "note": "UI rose. The shader's rose is linear vec3(0.88, 0.42, 0.47), mixed at 0.85 over cobalt, so the rendered dawn sky reads dustier (about #c98d9a to #dca3b0)."
+      },
+      "day-wash": {
+        "role": "tertiary",
+        "displayName": "Day Wash",
+        "canonical": "oklch(95.4% 0.013 82)",
+        "tonalRamp": [
+          "oklch(15% 0.006 82)",
+          "oklch(26% 0.010 82)",
+          "oklch(38% 0.013 82)",
+          "oklch(49% 0.013 82)",
+          "oklch(61% 0.013 82)",
+          "oklch(72% 0.010 82)",
+          "oklch(84% 0.006 82)",
+          "oklch(95% 0.002 82)"
+        ]
+      },
+      "cue-rail-day": {
+        "role": "neutral",
+        "displayName": "Cue Rail Day",
+        "canonical": "oklch(84.6% 0.009 85)",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.007 85)",
+          "oklch(38% 0.009 85)",
+          "oklch(49% 0.009 85)",
+          "oklch(61% 0.009 85)",
+          "oklch(72% 0.007 85)",
+          "oklch(84% 0.004 85)",
+          "oklch(95% 0.001 85)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(93.2% 0.016 86)",
+        "tonalRamp": [
+          "oklch(15% 0.007 86)",
+          "oklch(26% 0.012 86)",
+          "oklch(38% 0.016 86)",
+          "oklch(49% 0.016 86)",
+          "oklch(61% 0.016 86)",
+          "oklch(72% 0.012 86)",
+          "oklch(84% 0.007 86)",
+          "oklch(95% 0.002 86)"
+        ]
+      },
+      "night-mute": {
+        "role": "neutral",
+        "displayName": "Night Mute",
+        "canonical": "oklch(80.1% 0.027 276)",
+        "tonalRamp": [
+          "oklch(15% 0.012 276)",
+          "oklch(26% 0.020 276)",
+          "oklch(38% 0.027 276)",
+          "oklch(49% 0.027 276)",
+          "oklch(61% 0.027 276)",
+          "oklch(72% 0.022 276)",
+          "oklch(84% 0.013 276)",
+          "oklch(95% 0.004 276)"
+        ]
+      },
+      "day-ink": {
+        "role": "neutral",
+        "displayName": "Day Ink",
+        "canonical": "oklch(19.8% 0.010 285)",
+        "tonalRamp": [
+          "oklch(15% 0.004 285)",
+          "oklch(26% 0.008 285)",
+          "oklch(38% 0.010 285)",
+          "oklch(49% 0.010 285)",
+          "oklch(61% 0.010 285)",
+          "oklch(72% 0.008 285)",
+          "oklch(84% 0.005 285)",
+          "oklch(95% 0.001 285)"
+        ]
+      },
+      "day-mute": {
+        "role": "neutral",
+        "displayName": "Day Mute",
+        "canonical": "oklch(44.6% 0.013 292)",
+        "tonalRamp": [
+          "oklch(15% 0.006 292)",
+          "oklch(26% 0.010 292)",
+          "oklch(38% 0.013 292)",
+          "oklch(49% 0.013 292)",
+          "oklch(61% 0.013 292)",
+          "oklch(72% 0.010 292)",
+          "oklch(84% 0.006 292)",
+          "oklch(95% 0.002 292)"
+        ]
+      },
+      "dawn-ink": {
+        "role": "neutral",
+        "displayName": "Dawn Ink",
+        "canonical": "oklch(30.6% 0.026 354)",
+        "tonalRamp": [
+          "oklch(15% 0.011 354)",
+          "oklch(26% 0.019 354)",
+          "oklch(38% 0.026 354)",
+          "oklch(49% 0.026 354)",
+          "oklch(61% 0.026 354)",
+          "oklch(72% 0.020 354)",
+          "oklch(84% 0.012 354)",
+          "oklch(95% 0.004 354)"
+        ]
+      },
+      "rule-night": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "rgba(237, 232, 221, 0.18)",
+        "tonalRamp": [
+          "oklch(15% 0.007 86)",
+          "oklch(26% 0.012 86)",
+          "oklch(38% 0.016 86)",
+          "oklch(49% 0.016 86)",
+          "oklch(61% 0.016 86)",
+          "oklch(72% 0.012 86)",
+          "oklch(84% 0.007 86)",
+          "oklch(95% 0.002 86)"
+        ]
+      },
+      "rule-day": {
+        "role": "neutral",
+        "displayName": "Day Hairline",
+        "canonical": "rgba(21, 21, 26, 0.16)",
+        "tonalRamp": [
+          "oklch(15% 0.004 285)",
+          "oklch(26% 0.008 285)",
+          "oklch(38% 0.010 285)",
+          "oklch(49% 0.010 285)",
+          "oklch(61% 0.010 285)",
+          "oklch(72% 0.008 285)",
+          "oklch(84% 0.005 285)",
+          "oklch(95% 0.001 285)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-hero": {
+        "displayName": "Display Hero",
+        "purpose": "The owner's name in the hero, one word per line."
+      },
+      "display-curtain": {
+        "displayName": "Display Curtain",
+        "purpose": "The blackout contact title, max 11ch."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Section titles, balanced wrap."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Case-study project names."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Sub-sections inside a cue."
+      },
+      "cue-code": {
+        "displayName": "Cue Code",
+        "purpose": "Q1 to Q5 in the cue rail; same face for step numbers, years and the mark."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "About introduction."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service names and row headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The sentence under each section title; hero role line."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy, 16px under 900px, max 56ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Cue labels, language switch, chips; 13px for notes and footer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rail-hairline",
+        "value": "inset 0 1px 0 var(--rule-night)",
+        "purpose": "Top edge of the cue rail; swaps to var(--rule-day) at the Day cue."
+      },
+      {
+        "name": "masthead-scrim",
+        "value": "linear-gradient(var(--scrim) 58%, transparent)",
+        "purpose": "Masthead ground after scroll, extended 28px below; --scrim is rgba(5,6,10,0.9) night, rgba(206,142,152,0.92) dawn, rgba(236,231,222,0.92) day, rgba(8,9,14,0.94) over a case band."
+      },
+      {
+        "name": "moon-halo",
+        "value": "additive radial, peak alpha 0.16, rgb(0.70, 0.76, 1.0), 9.5x moon scale",
+        "purpose": "The only glow on the page: faint atmosphere around the moon, full at night and blackout, gone by day."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing for all UI transitions."
+      },
+      {
+        "name": "duration-color",
+        "value": "0.3s",
+        "purpose": "Hover colour and background changes."
+      },
+      {
+        "name": "duration-nudge",
+        "value": "0.4s",
+        "purpose": "Icon nudges (3px; 6px on the contact email), press scale, chevron rotation."
+      },
+      {
+        "name": "duration-ink-flip",
+        "value": "0.6s",
+        "purpose": "Masthead and cue rail ink/ground flips when the cue changes."
+      },
+      {
+        "name": "duration-cue-bar",
+        "value": "0.7s",
+        "purpose": "Rose active bar sweeping across a cue in the rail."
+      },
+      {
+        "name": "duration-media",
+        "value": "1.2s",
+        "purpose": "Case-band image zoom to 1.025 on hover."
+      },
+      {
+        "name": "duration-stage-in",
+        "value": "1.4s",
+        "purpose": "WebGL canvas fade-in over the CSS cyc stand-in."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.98)",
+        "purpose": "Active state on buttons."
+      },
+      {
+        "name": "scroll",
+        "value": "Lenis, lerp 0.09",
+        "purpose": "Smooth scroll; disabled under reduced motion."
+      },
+      {
+        "name": "cue-follow",
+        "value": "exponential follow, rate 3.2/s (30/s reduced), smoothstep between keyframes",
+        "purpose": "Stage light chases the scroll cue; cue blends as the next section top climbs from 62% to 18% of the viewport."
+      },
+      {
+        "name": "curtain",
+        "value": "day to blackout: light drops in the first half, full moon rises in the second",
+        "purpose": "A dark beat between Day and the blackout curtain call."
+      },
+      {
+        "name": "libration",
+        "value": "drag clamps ±0.6 / ±0.35 rad, decays 0.965/frame, springs at 6/s",
+        "purpose": "Mouse-only moon drag in the hero; touch keeps native scroll."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "900px",
+        "purpose": "Single column, 56px cue rail with codes only, email pill hidden, 16px body."
+      },
+      {
+        "name": "narrow-aspect",
+        "value": "aspect < 0.85",
+        "purpose": "Stage camera widens to 50deg fov and uses mobile moon keyframes."
+      },
+      {
+        "name": "pointer-fine",
+        "value": "(pointer: fine)",
+        "purpose": "Grab cursor on the hero; drag hint shown only on fine pointers wider than 900px."
+      }
+    ],
+    "lightCues": [
+      {
+        "index": 0,
+        "name": "night",
+        "section": "hero",
+        "cobalt": 0.55,
+        "rose": 0,
+        "day": 0,
+        "stars": 1,
+        "halo": 0.9,
+        "ink": "night"
+      },
+      {
+        "index": 1,
+        "name": "first light",
+        "section": "services",
+        "cobalt": 0.95,
+        "rose": 0.12,
+        "day": 0,
+        "stars": 0.55,
+        "halo": 0.6,
+        "ink": "night"
+      },
+      {
+        "index": 2,
+        "name": "dawn",
+        "section": "work",
+        "cobalt": 0.7,
+        "rose": 0.95,
+        "day": 0.08,
+        "stars": 0.08,
+        "halo": 0.2,
+        "ink": "day on sky, night on case bands"
+      },
+      {
+        "index": 3,
+        "name": "day",
+        "section": "about",
+        "cobalt": 0.12,
+        "rose": 0,
+        "day": 1,
+        "stars": 0,
+        "halo": 0,
+        "ink": "day"
+      },
+      {
+        "index": 4,
+        "name": "blackout",
+        "section": "contact",
+        "cobalt": 0.22,
+        "rose": 0,
+        "day": 0,
+        "stars": 0.85,
+        "halo": 1,
+        "ink": "night",
+        "note": "full moon, sun behind camera"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The single primary action (hero mailto); arrow nudges right on hover.",
+      "html": "<div style=\"background:#05060a;padding:32px\"><a class=\"ds-btn ds-btn-solid\" href=\"#\">Projeni anlat <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M2 8h12M9 3l5 5-5 5\"/></svg></a></div>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-sans, Manrope), system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; padding: 15px 24px; border-radius: 999px; border: 0; cursor: pointer; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn svg { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 2px solid var(--rose, #e5878f); outline-offset: 4px; } .ds-btn-solid { background: var(--night-ink, #ede8dd); color: var(--black, #05060a); } .ds-btn-solid:hover { background: #fff; } .ds-btn-solid:hover svg { transform: translateX(3px); }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary in-page jump on night; down arrow nudges down.",
+      "html": "<div style=\"background:#05060a;padding:32px\"><a class=\"ds-btn ds-btn-quiet\" href=\"#\">İşlere bak <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M8 2v12M3 9l5 5 5-5\"/></svg></a></div>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-sans, Manrope), system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; padding: 15px 24px; border-radius: 999px; border: 0; cursor: pointer; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn svg { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 2px solid var(--rose, #e5878f); outline-offset: 4px; } .ds-btn-quiet { background: none; color: var(--night-ink, #ede8dd); padding-left: 8px; padding-right: 8px; } .ds-btn-quiet:hover svg { transform: translateY(3px); }"
+    },
+    {
+      "name": "Line Button (Day)",
+      "kind": "button",
+      "refersTo": "button-line-day",
+      "description": "Outline pill in the cue's ink; on Day it fills day-ink on hover (CV download).",
+      "html": "<div style=\"background:#f4efe6;padding:32px\"><a class=\"ds-btn ds-btn-line\" href=\"#\">CV'yi indir <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M8 2v12M3 9l5 5 5-5\"/></svg></a></div>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-sans, Manrope), system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; padding: 15px 24px; border-radius: 999px; border: 0; cursor: pointer; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn svg { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 2px solid var(--rose, #e5878f); outline-offset: 4px; } .ds-btn-line { background: none; color: var(--day-ink, #15151a); border: 1px solid currentColor; } .ds-btn-line:hover { background: var(--day-ink, #15151a); color: var(--day, #f4efe6); } .ds-btn-line:hover svg { transform: translateY(3px); }"
+    },
+    {
+      "name": "Mail Pill and Copy Chip",
+      "kind": "chip",
+      "refersTo": "mail-pill",
+      "description": "Masthead email pill (inverts on hover) and the contact copy chip with its faint border.",
+      "html": "<div style=\"background:#05060a;padding:32px;display:flex;gap:16px;align-items:center\"><a class=\"ds-pill\" href=\"#\">merhaba@ornek.dev</a><button class=\"ds-copy\" type=\"button\">Kopyala</button></div>",
+      "css": ".ds-pill { font-family: var(--font-sans, Manrope), system-ui, sans-serif; font-size: 15px; font-weight: 600; color: var(--night-ink, #ede8dd); text-decoration: none; padding: 9px 18px; border: 1px solid currentColor; border-radius: 999px; transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-pill:hover { background: var(--night-ink, #ede8dd); color: var(--black, #05060a); } .ds-copy { font-family: var(--font-sans, Manrope), system-ui, sans-serif; font-size: 14px; font-weight: 600; color: var(--night-ink, #ede8dd); background: none; border: 1px solid var(--rule-night, rgba(237,232,221,0.18)); border-radius: 999px; padding: 9px 16px; min-width: 112px; cursor: pointer; transition: border-color 0.3s; } .ds-copy:hover { border-color: var(--night-ink, #ede8dd); } .ds-pill:focus-visible, .ds-copy:focus-visible { outline: 2px solid var(--rose, #e5878f); outline-offset: 4px; }"
+    },
+    {
+      "name": "Cue Rail",
+      "kind": "nav",
+      "refersTo": "cue-rail",
+      "description": "Fixed bottom section nav: stencil cue code, muted light name, label; rose bar sweeps over the active cue.",
+      "html": "<nav class=\"ds-cuelist\"><a href=\"#\" aria-current=\"true\"><b>Q1</b><span class=\"l\">Gece</span><span class=\"s\">Giriş</span></a><a href=\"#\"><b>Q2</b><span class=\"l\">İlk ışık</span><span class=\"s\">Hizmetler</span></a><a href=\"#\"><b>Q3</b><span class=\"l\">Şafak</span><span class=\"s\">İşler</span></a><a href=\"#\"><b>Q4</b><span class=\"l\">Gün</span><span class=\"s\">Hakkımda</span></a><a href=\"#\"><b>Q5</b><span class=\"l\">Karartma</span><span class=\"s\">İletişim</span></a></nav>",
+      "css": ".ds-cuelist { display: grid; grid-template-columns: repeat(5, 1fr); height: 64px; padding: 0 24px; background: #08080b; color: var(--night-ink, #ede8dd); box-shadow: inset 0 1px 0 var(--rule-night, rgba(237,232,221,0.18)); font-family: var(--font-sans, Manrope), system-ui, sans-serif; } .ds-cuelist a { position: relative; display: flex; align-items: baseline; gap: 10px; padding-top: 14px; color: inherit; text-decoration: none; font-size: 14px; } .ds-cuelist a::before { content: ''; position: absolute; top: -1px; left: 0; height: 2px; width: 0; background: var(--rose, #e5878f); transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1); } .ds-cuelist a[aria-current]::before, .ds-cuelist a:hover::before { width: 100%; } .ds-cuelist b { font-family: var(--font-stencil, 'Big Shoulders Stencil'), 'Arial Narrow', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.06em; } .ds-cuelist .l { opacity: 0.62; } .ds-cuelist .s { font-weight: 600; } .ds-cuelist a:focus-visible { outline: 2px solid var(--rose, #e5878f); outline-offset: 4px; }"
+    },
+    {
+      "name": "Case Band",
+      "kind": "card",
+      "refersTo": "case-band",
+      "description": "Signature work unit: full-bleed square band of case-band black on the rose sky, media plus body, hairline facts.",
+      "html": "<div style=\"background:#d9a0ab;padding:40px 0\"><article class=\"ds-case\"><div class=\"m\"></div><div class=\"b\"><h3>Rota</h3><p class=\"meta\"><span>Mobil uygulama</span><span>2025</span></p><p class=\"sum\">Sürücüleri ve operasyon ekibini tek ekranda buluşturan teslimat takibi.</p><dl><div><dt>Rolüm</dt><dd>Ürün tasarımı, mobil ve backend</dd></div><div><dt>Teknik</dt><dd>React Native · Node.js · PostgreSQL</dd></div></dl></div></article></div>",
+      "css": ".ds-case { display: grid; grid-template-columns: 7fr 5fr; background: #08090e; color: var(--night-ink, #ede8dd); border-block: 1px solid var(--rule-night, rgba(237,232,221,0.18)); font-family: var(--font-sans, Manrope), system-ui, sans-serif; } .ds-case .m { aspect-ratio: 16/10; background: linear-gradient(to top, #0a0a0d 0 12%, #1d3fbf 13%, #0b0c12 60%); } .ds-case .b { padding: 40px; display: flex; flex-direction: column; justify-content: center; } .ds-case h3 { margin: 0 0 12px; font-family: var(--font-stencil, 'Big Shoulders Stencil'), 'Arial Narrow', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 56px; line-height: 0.9; } .ds-case .meta { display: flex; gap: 14px; margin: 0 0 16px; font-size: 14px; color: var(--night-mute, #b9bdd0); } .ds-case .sum { margin: 0; font-size: 18px; max-width: 38ch; } .ds-case dl { display: grid; gap: 12px; margin: 26px 0 0; font-size: 15px; } .ds-case dl div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding-top: 12px; border-top: 1px solid var(--rule-night, rgba(237,232,221,0.18)); } .ds-case dt { color: var(--night-mute, #b9bdd0); } .ds-case dd { margin: 0; }"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Stencil display title over a muted lede, on night ink.",
+      "html": "<div style=\"background:#05060a;padding:40px\"><header class=\"ds-head\"><h2>Neler yaparım</h2><p>Tek bir ekrandan uçtan uca bir ürüne kadar. Tasarımı, kodu ve yayını aynı kişiyle konuşursunuz.</p></header></div>",
+      "css": ".ds-head { display: grid; gap: 22px; color: var(--night-ink, #ede8dd); } .ds-head h2 { margin: 0; font-family: var(--font-stencil, 'Big Shoulders Stencil'), 'Arial Narrow', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(52px, 7vw, 112px); line-height: 0.88; letter-spacing: 0.005em; text-wrap: balance; } .ds-head p { margin: 0; font-family: var(--font-sans, Manrope), system-ui, sans-serif; font-size: 19px; line-height: 1.5; max-width: 44ch; color: var(--night-mute, #b9bdd0); }"
+    },
+    {
+      "name": "Contact Line",
+      "kind": "custom",
+      "refersTo": "lede",
+      "description": "Blackout action: large email with rose underline and sliding arrow, social links below.",
+      "html": "<div style=\"background:#05060a;padding:40px\"><a class=\"ds-mail\" href=\"#\">merhaba@ornek.dev <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M2 8h12M9 3l5 5-5 5\"/></svg></a><ul class=\"ds-social\"><li><a href=\"#\">LinkedIn <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 11 11 5M6 5h5v5\"/></svg></a></li><li><a href=\"#\">GitHub <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 11 11 5M6 5h5v5\"/></svg></a></li></ul></div>",
+      "css": ".ds-mail { display: inline-flex; align-items: center; gap: 16px; font-family: var(--font-sans, Manrope), system-ui, sans-serif; font-size: clamp(26px, 3.4vw, 50px); font-weight: 600; letter-spacing: -0.02em; color: var(--night-ink, #ede8dd); text-decoration: underline; text-decoration-color: var(--rose, #e5878f); text-decoration-thickness: 2px; text-underline-offset: 0.18em; } .ds-mail svg { width: 0.7em; height: 0.7em; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-mail:hover svg { transform: translateX(6px); } .ds-mail:focus-visible, .ds-social a:focus-visible { outline: 2px solid var(--rose, #e5878f); outline-offset: 4px; } .ds-social { display: flex; gap: 28px; margin: 30px 0 0; padding: 0; list-style: none; } .ds-social a { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans, Manrope), system-ui, sans-serif; font-weight: 600; color: var(--night-ink, #ede8dd); text-decoration: none; } .ds-social a:hover { text-decoration: underline; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lighting Plot",
+    "overview": "The page is not a layout with a dark theme; it is a stage running one lighting plot. A fixed WebGL cyclorama sits behind every section and is the only real background. Scrolling scrubs a float position through five keyframes (night, first light, dawn, day, blackout), and everything on the cloth (cobalt horizon band, rose dawn bleed, warm day wash, stars, the floor, the moon's phase and placement) interpolates between them. Content is laid over that light, not boxed against it. The one focal object is a photoreal moon shaded from NASA LRO colour and LOLA relief, lit by a moving sun so its terminator reads as real topography; at blackout the sun swings behind the camera and the moon returns full, as a curtain call.\n\nThe typographic voice is borrowed from a lighting desk: compressed stencil capitals for names, section titles, cue codes and counts, and a calm humanist sans for everything that is read. Density is low and generous; sections hold the viewport while their cue holds, and each cue change happens over open sky. Interaction is quiet and physical: a pill button nudges its arrow, an image drifts 2.5%, the rose cue bar sweeps under the active section, the moon can be dragged (libration) and springs back.\n\nThe build refuses the default dark portfolio: no floating glow blob, no grid of equal rounded cards, no shadow-lifted panels. Depth comes from light, and the only glow on the page is the moon's own faint atmospheric halo.",
+    "keyCharacteristics": [
+      "One fixed light source for the whole page: a cyclorama shader driven by scroll position through five named cues.",
+      "Ink flips with the light: pale night ink on night, first light, case bands and blackout; near-black day ink on the dawn sky and the day wash.",
+      "Stencil caps are called out like cues; Manrope does all the reading.",
+      "Square structural edges, fully round pressables, hairline rules instead of containers.",
+      "Motion on one long-tail ease; reduced motion gets the same stage, static."
+    ],
+    "rules": [
+      {
+        "name": "The Ink Follows the Light Rule",
+        "body": "Text colour is decided by the cue under it, never by the section. The page root carries the current cue and whether a case band is under the masthead; the masthead, cue rail and pill hovers flip ink and scrim from that state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rose Is a Cue Rule",
+        "body": "Rose marks \"this is live\": the active cue, the focused element, the selection, the one email you should click. If rose appears as decoration, it has stopped meaning anything.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Is the Background Rule",
+        "body": "Sections do not paint backgrounds over the stage. The only opaque grounds are the case bands, the cue rail and the masthead scrim, which appears only after scroll and is tinted to whatever cue is under it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Called, Not Read Rule",
+        "body": "Stencil is only ever uppercase and only ever short: names, titles, cue codes, step numbers, years. A sentence in stencil is a defect.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Every number that counts or dates (years, step numbers, durations) uses tabular figures so cues and timelines align like a plot sheet.",
+        "section": "typography"
+      },
+      {
+        "name": "The Empty Sky Rule",
+        "body": "A cue change never happens under text. Give the stage a quiet stretch of open cloth before the next section's content arrives.",
+        "section": "layout"
+      },
+      {
+        "name": "The Rail Rule",
+        "body": "The bottom cue rail is always present; every band reserves its height so nothing ends underneath it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Light, Not Lift Rule",
+        "body": "If something needs to stand forward, change the light or the ground under it; never give it a drop shadow. The moon's faint atmospheric halo is the one glow the stage allows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Shapes Rule",
+        "body": "Square if it holds content, round if it takes a click. There is no middle radius.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** let the cue set the ink: night ink on night, first light, case bands and blackout; day ink on the dawn sky and Day.",
+      "**Do** keep rose to live states: active cue bar, focus ring (2px, 4px offset), selection, the contact email underline.",
+      "**Do** set names, section titles, cue codes, step numbers and years in uppercase Big Shoulders Stencil at 0.82 to 1 leading; set everything read in Manrope.",
+      "**Do** separate content with 1px hairlines (`rule-night` / `rule-day`) and solid 1px ink rules over column groups.",
+      "**Do** make every pressable a full pill and every content surface square.",
+      "**Do** run state motion on `cubic-bezier(0.16, 1, 0.3, 1)`: 0.3s for colour, 0.4s for icon nudges, 0.6s for ink flips, 0.7s for the cue bar.",
+      "**Do** reserve the cue rail's height at the bottom of every band and give each cue change open sky."
+    ],
+    "donts": [
+      "**Don't** paint section backgrounds over the stage; the cyclorama is the ground.",
+      "**Don't** add drop shadows or lift; the one glow is the moon's halo.",
+      "**Don't** use rounded cards or nest a card inside a case band.",
+      "**Don't** introduce a middle radius between square and pill.",
+      "**Don't** set sentences, lowercase text or body copy in the stencil face.",
+      "**Don't** use cobalt or rose as UI fills; they exist as light on the cloth."
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Origin: derived from NASA SVS CGI Moon Kit (https://svs.gsfc.nasa.gov/4720) LOLA elevation model ldem_16_uint.tif, public domain. Tangent-space normal map computed from elevation gradients (latitude-corrected, 5x relief), resized and encoded to WebP.",
+  "createdAt": "2026-12-06T21:05:29.265Z"
+}
