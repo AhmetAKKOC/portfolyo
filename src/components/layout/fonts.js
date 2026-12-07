@@ -1,27 +1,25 @@
-import { DM_Mono, Space_Grotesk } from "next/font/google";
+import { Big_Shoulders_Stencil, Manrope } from "next/font/google";
 
 /**
- * Self-hosted at build time by next/font, replacing the
- * `@import url(fonts.googleapis.com)` that used to sit at the top of globals.css.
- * An @import inside a stylesheet is render-blocking and serialised — the browser had to
- * fetch the CSS, parse it, then open a second connection to Google before any text could
- * paint. Self-hosting also removes the third-party origins from the CSP.
+ * Self-hosted at build time by next/font (the CSP allows only `font-src 'self'`).
+ * `latin-ext` is required: the Turkish copy uses ç, ğ, ı, İ, ö, ş and ü.
  *
- * `latin-ext` is required, not optional: the Turkish copy uses ç, ğ, ı, İ, ö, ş and ü,
- * none of which are in the `latin` subset.
+ * Big Shoulders Stencil is the lighting-plot voice (names, cues, section titles);
+ * Manrope carries everything that is read.
  */
-export const spaceGrotesk = Space_Grotesk({
+export const stencil = Big_Shoulders_Stencil({
   subsets: ["latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  axes: ["opsz"],
+  adjustFontFallback: false,
+  fallback: ["Arial Narrow", "sans-serif"],
+  variable: "--font-stencil",
   display: "swap",
 });
 
-export const dmMono = DM_Mono({
+export const manrope = Manrope({
   subsets: ["latin-ext"],
-  weight: ["400", "500"],
-  variable: "--font-dm-mono",
+  variable: "--font-sans",
   display: "swap",
 });
 
-export const fontVariables = `${spaceGrotesk.variable} ${dmMono.variable}`;
+export const fontVariables = `${stencil.variable} ${manrope.variable}`;
