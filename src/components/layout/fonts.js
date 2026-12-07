@@ -1,4 +1,4 @@
-import { Big_Shoulders_Stencil, Manrope } from "next/font/google";
+import { Big_Shoulders_Stencil, Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
 
 /**
  * Self-hosted at build time by next/font (the CSP allows only `font-src 'self'`).
@@ -22,4 +22,20 @@ export const manrope = Manrope({
   display: "swap",
 });
 
-export const fontVariables = `${stencil.variable} ${manrope.variable}`;
+/** The signature: the name set as a hand, against the stencil's hard caps. */
+export const serif = Instrument_Serif({
+  subsets: ["latin-ext"],
+  weight: "400",
+  style: ["italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+/** Stage-manager notes: clock, cue codes, small meta. */
+export const mono = JetBrains_Mono({
+  subsets: ["latin-ext"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const fontVariables = `${stencil.variable} ${manrope.variable} ${serif.variable} ${mono.variable}`;

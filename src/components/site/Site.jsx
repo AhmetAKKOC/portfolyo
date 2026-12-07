@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { site } from "@/content/site";
-import { CopyEmail, CueNav, JumpLink, MoonDrag, Stage } from "./client";
+import { CopyEmail, CueNav, JumpLink, LocalTime, MoonDrag, Stage } from "./client";
 
 const Arrow = () => (
   <svg className="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -17,6 +17,18 @@ const Down = () => (
     <path d="M8 2v12M3 9l5 5 5-5" />
   </svg>
 );
+
+function AboutText({ c }) {
+  return (
+    <>
+      {c.about.body.map((b) => <p key={b} className="about-body">{b}</p>)}
+      <dl className="about-facts">
+        {c.about.facts.map((f) => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+      </dl>
+      {c.cvHref && <a className="btn btn-line" href={c.cvHref}>{c.about.cv}<Down /></a>}
+    </>
+  );
+}
 
 export function Site({ locale }) {
   const c = site[locale];
@@ -43,15 +55,28 @@ export function Site({ locale }) {
         <section id={qIntro.id} data-cue="0" className="cue-band hero" aria-labelledby="hero-title">
           <MoonDrag hint={c.hero.dragHint}>
             <div className="hero-copy">
-              <h1 id="hero-title" className="hero-name">
-                {c.name.split(" ").map((w) => <span key={w}>{w}</span>)}
+              <h1 id="hero-title" className="hero-title">
+                <span className="hero-sign">{c.name}</span>
+                <span className="hero-kicker">{c.hero.role}</span>
+                <span className="hero-role">
+                  {c.hero.title.map((w, i) => <span key={w} className={i === c.hero.accent ? "hero-accent" : undefined}>{w}</span>)}
+                </span>
               </h1>
-              <p className="hero-line"><strong>{c.hero.role}.</strong> {c.hero.line}</p>
+              <p className="hero-line">{c.hero.line}</p>
               <div className="hero-actions">
                 <a className="btn btn-solid" href={mailto}>{c.hero.primary}<Arrow /></a>
                 <JumpLink to={qWork.id} className="btn btn-quiet">{c.hero.secondary}<Down /></JumpLink>
               </div>
-              <p className="status"><i aria-hidden="true" />{c.hero.availability}</p>
+            </div>
+            <div className="hero-meta">
+              <p className="meta-cell">
+                <span className="meta-k">{c.hero.localTime}</span>
+                <span className="meta-v"><LocalTime zone={c.hero.timeZone} locale={locale} city={c.hero.city} /></span>
+              </p>
+              <ul className="meta-cell meta-social">
+                {c.social.map((s) => <li key={s.label}><a href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>)}
+              </ul>
+              <p className="meta-cell meta-end status"><i aria-hidden="true" />{c.hero.availability}</p>
             </div>
           </MoonDrag>
         </section>
@@ -69,7 +94,7 @@ export function Site({ locale }) {
                   <h3>{s.name}</h3>
                   <p className="service-text">{s.text}</p>
                   <ul className="deliver">{s.deliver.map((d) => <li key={d}>{d}</li>)}</ul>
-                  <p className="span"><span>{c.services.spanLabel}</span>{s.span}</p>
+                  {s.span && <p className="span"><span>{c.services.spanLabel}</span>{s.span}</p>}
                 </li>
               ))}
             </ol>
@@ -99,18 +124,29 @@ export function Site({ locale }) {
             {c.work.items.map((w, i) => (
               <article key={w.slug} className="project" aria-labelledby={`p-${w.slug}`}>
                 <div className="project-media">
-                  <Image src={w.image} alt={w.alt} width={1600} height={1000} sizes="(max-width: 900px) 100vw, 58vw" priority={i === 0} />
+                  {w.image ? (
+                    <Image src={w.image} alt={w.alt} width={1600} height={1000} sizes="(max-width: 900px) 100vw, 58vw" priority={i === 0} />
+                  ) : (
+                    <div className="plate" aria-hidden="true">
+                      <span className="plate-num num">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="plate-title" lang={w.titleLang ?? "en"}>{w.title}</span>
+                      {w.href && <span className="plate-site">{new URL(w.href).hostname.replace(/^www\./, "")}</span>}
+                    </div>
+                  )}
                 </div>
                 <div className="project-body">
-                  <h3 id={`p-${w.slug}`} className="project-title">{w.title}</h3>
-                  <p className="project-meta"><span>{w.kind}</span><span className="num">{w.year}</span></p>
+                  <h3 id={`p-${w.slug}`} className="project-title" lang={w.titleLang ?? "en"}>{w.title}</h3>
+                  <p className="project-meta"><span>{w.kind}</span>{w.year && <span className="num">{w.year}</span>}</p>
                   <p className="project-summary">{w.summary}</p>
                   <dl className="facts">
                     <div><dt>{c.work.labels.role}</dt><dd>{w.role}</dd></div>
                     <div><dt>{c.work.labels.stack}</dt><dd>{w.stack.join(" · ")}</dd></div>
-                    <div><dt>{c.work.labels.result}</dt><dd>{w.result}</dd></div>
+                    {w.result && <div><dt>{c.work.labels.result}</dt><dd>{w.result}</dd></div>}
                   </dl>
-                  <details className="more">
+                  {w.href && (
+                    <a className="btn btn-line project-link" href={w.href} target="_blank" rel="noopener">{c.work.labels.visit}<External /></a>
+                  )}
+                  {w.challenge && <details className="more">
                     <summary>
                       <span className="when-closed">{c.work.labels.open}</span>
                       <span className="when-open">{c.work.labels.close}</span>
@@ -119,33 +155,42 @@ export function Site({ locale }) {
                       <div><dt>{c.work.labels.challenge}</dt><dd>{w.challenge}</dd></div>
                       <div><dt>{c.work.labels.approach}</dt><dd>{w.approach}</dd></div>
                     </dl>
-                    <p className="client">{w.client}</p>
-                  </details>
+                    {w.client && <p className="client">{w.client}</p>}
+                  </details>}
                 </div>
               </article>
             ))}
-            <p className="wrap sample-note">{c.work.sampleNote}</p>
+            {c.work.sampleNote && <p className="wrap sample-note">{c.work.sampleNote}</p>}
           </div>
         </section>
 
         {/* Q4 · day */}
         <section id={qAbout.id} data-cue="3" className="cue-band about" aria-labelledby="about-title">
           <div className="wrap">
-            <div className="about-grid">
-              <div className="portrait" role="img" aria-label={c.about.portraitNote}>
-                <span>{c.about.portraitNote}</span>
+            {c.about.portrait ? (
+              <div className="about-grid">
+                <div className="portrait">
+                  <Image src={c.about.portrait} alt={c.about.portraitNote} width={800} height={1000} sizes="(max-width: 900px) 260px, 40vw" />
+                </div>
+                <div className="about-copy">
+                  <h2 id="about-title" className="display">{c.about.title}</h2>
+                  <p className="about-lead">{c.about.lead}</p>
+                  <AboutText c={c} />
+                </div>
               </div>
-              <div className="about-copy">
-                <h2 id="about-title" className="display">{c.about.title}</h2>
-                <p className="about-lead">{c.about.lead}</p>
-                {c.about.body.map((b) => <p key={b} className="about-body">{b}</p>)}
-                <dl className="about-facts">
-                  {c.about.facts.map((f) => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
-                </dl>
-                <a className="btn btn-line" href={c.cvHref}>{c.about.cv}<Down /></a>
+            ) : (
+              <div className="about-grid about-grid--solo">
+                <div className="about-head">
+                  <h2 id="about-title" className="display">{c.about.title}</h2>
+                  <p className="about-lead">{c.about.lead}</p>
+                </div>
+                <div className="about-copy">
+                  <AboutText c={c} />
+                </div>
               </div>
-            </div>
+            )}
 
+            {c.about.experience.length > 0 && (<>
             <h3 className="subhead">{c.about.experienceTitle}</h3>
             <ol className="timeline">
               {c.about.experience.map((e) => (
@@ -160,6 +205,8 @@ export function Site({ locale }) {
               ))}
             </ol>
 
+            </>)}
+
             <h3 className="subhead">{c.about.stackTitle}</h3>
             <dl className="stack">
               {c.about.stack.map((g) => (
@@ -170,6 +217,7 @@ export function Site({ locale }) {
               ))}
             </dl>
 
+            {c.about.quotes.length > 0 && (<>
             <h3 className="subhead">{c.about.quotesTitle}</h3>
             <div className="quotes">
               {c.about.quotes.map((q) => (
@@ -179,6 +227,7 @@ export function Site({ locale }) {
                 </figure>
               ))}
             </div>
+            </>)}
           </div>
         </section>
 
@@ -199,7 +248,7 @@ export function Site({ locale }) {
           </div>
           <footer className="wrap footer">
             <p>© 2026 {c.name}</p>
-            <p>{c.footer.sample}</p>
+            {c.footer.sample && <p>{c.footer.sample}</p>}
             <p>{c.footer.moon}</p>
           </footer>
         </section>

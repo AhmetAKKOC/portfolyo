@@ -185,3 +185,17 @@ export function CopyEmail({ email, copy, copied }) {
     </button>
   );
 }
+
+/** Live wall clock for the hero meta; renders a stable placeholder on the server. */
+export function LocalTime({ zone, locale, city }) {
+  const [now, setNow] = useState(null);
+  useEffect(() => {
+    setNow(new Date());
+    const t = setInterval(() => setNow(new Date()), 15000);
+    return () => clearInterval(t);
+  }, []);
+  const time = now
+    ? new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-GB", { hour: "2-digit", minute: "2-digit", timeZone: zone }).format(now)
+    : "--:--";
+  return <>{city} <time className="num" suppressHydrationWarning>{time}</time></>;
+}

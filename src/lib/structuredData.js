@@ -20,8 +20,7 @@ import { SITE_URL, LOCALES, DEFAULT_LOCALE } from "@/lib/seo";
  *   - alumniOf.url — no university URL exists in the data
  *   - image — no headshot asset exists; /og.jpg is a text banner, and pointing Person.image
  *     at it would misrepresent the property
- *   - telephone — it exists in profile.js but is not rendered anywhere on the page, so
- *     publishing it in markup would both leak it and describe content that is not there
+ *   - telephone — contact is email and social only by the owner's choice; no number is kept
  * Add them once real values exist; do not substitute approximations.
  */
 
