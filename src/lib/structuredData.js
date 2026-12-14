@@ -18,7 +18,7 @@ import { SITE_URL, LOCALES, DEFAULT_LOCALE } from "@/lib/seo";
  *     the page no longer names an employer, and schema should not assert what the page
  *     does not show
  *   - alumniOf.url — no university URL exists in the data
- *   - image — no headshot asset exists; /og.jpg is a text banner, and pointing Person.image
+ *   - image — no headshot asset exists; the share card is a landscape, and pointing Person.image
  *     at it would misrepresent the property
  *   - telephone — contact is email and social only by the owner's choice; no number is kept
  * Add them once real values exist; do not substitute approximations.
@@ -50,7 +50,7 @@ export function buildStructuredData(locale = DEFAULT_LOCALE) {
     email: `mailto:${contact.email}`,
     jobTitle: contact.title,
     description:
-      "Computer engineer and frontend developer based in İzmir, Türkiye. Builds scalable user interfaces for B2B SaaS dashboards, operations screens and integration-led platforms with Next.js, React and TypeScript.",
+      "Computer engineer and frontend developer based in İzmir, Türkiye. Builds interfaces for telecom and contact center platforms with Next.js, and mobile apps with React Native.",
     // "Ahmet Akkoç" is shared with at least two better-established people — a
     // veterinary pathology academic at Uludağ Üniversitesi and a data scientist.
     // This property exists precisely to separate same-name entities.
@@ -95,8 +95,8 @@ export function buildStructuredData(locale = DEFAULT_LOCALE) {
     mainEntity: { "@id": personId },
     description:
       locale === "tr"
-        ? "Ahmet Akkoç'un kişisel portfolyosu: B2B SaaS, operasyon panelleri ve entegrasyon odaklı platformlar için frontend geliştirme."
-        : "Personal portfolio of Ahmet Akkoç: frontend development for B2B SaaS, operations dashboards and integration-led platforms.",
+        ? "Ahmet Akkoç’un kurumsal web projeleri ve kişisel mobil uygulamaları."
+        : "Professional web projects and personal mobile apps by Ahmet Akkoç.",
   };
 
   return {

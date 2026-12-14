@@ -1,14 +1,30 @@
-/**
- * All page copy and portfolio content, both locales.
- *
- * Content is carried over from the previous site (src/data, src/i18n). Employment
- * history, the short bio, project internals and education dates were removed from the
- * public site on confidentiality grounds (commit 29c5dbb) and stay out of here too.
- *
- * Optional fields: a project without `image` renders a type plate, without `challenge`
- * it has no details drawer; `about.portrait`, `cvHref`, `about.experience` and
- * `about.quotes` render only when present.
- */
+// Shared project assets and links are kept separate from the localized contributions.
+// Only public links and artwork belong here. The business applications use abstract covers.
+const projects = {
+  aiconnect: {
+    slug: "aiconnect", title: "AIConnect V2", image: "/aiconnect-v2.webp",
+    stack: ["Next.js", "TypeScript", "TanStack Query", "Socket.IO"],
+  },
+  telrics: {
+    slug: "telrics", title: "Telrics", image: "/telrics.webp", href: "https://telrics.com/en",
+    stack: ["Next.js", "React", "TypeScript", "REST API"],
+  },
+  edevlet: {
+    slug: "edevlet-onay", title: "eDevlet Onay Medium", image: "/edevlet-onay.webp",
+    href: "https://edevletonay.medium.com.tr",
+    stack: ["Next.js", "React", "TypeScript", "REST API"],
+  },
+  ayarinda: {
+    slug: "ayarinda", title: "Ayarında", href: "https://ayarinda.ahmetakkoc.com",
+    screens: ["/projects/ayarinda-today.webp", "/projects/ayarinda-habits.webp"],
+    stack: ["React Native", "Expo", "TypeScript", "SQLite"],
+  },
+  kelimo: {
+    slug: "kelimo", title: "Kelimo", href: "https://kelimo.ahmetakkoc.com",
+    screens: ["/projects/kelimo-decks.webp", "/projects/kelimo-review.webp"],
+    stack: ["React Native", "Expo", "TypeScript", "FSRS"],
+  },
+};
 
 const shared = {
   name: "Ahmet Akkoç",
@@ -27,11 +43,10 @@ const tr = {
   skip: "İçeriğe geç",
   nav: { aria: "Bölümler", mailLabel: "E-posta gönder" },
   cues: [
-    { id: "giris", code: "Q1", light: "Gece", label: "Giriş" },
-    { id: "hizmetler", code: "Q2", light: "İlk ışık", label: "Hizmetler" },
-    { id: "isler", code: "Q3", light: "Şafak", label: "İşler" },
-    { id: "hakkimda", code: "Q4", light: "Gün", label: "Hakkımda" },
-    { id: "iletisim", code: "Q5", light: "Karartma", label: "İletişim" },
+    { id: "giris", label: "Giriş" },
+    { id: "isler", label: "Projeler" },
+    { id: "hakkimda", label: "Hakkımda" },
+    { id: "iletisim", label: "İletişim" },
   ],
   hero: {
     role: "Bilgisayar mühendisi",
@@ -40,57 +55,73 @@ const tr = {
     localTime: "Yerel saat",
     city: "İzmir",
     timeZone: "Europe/Istanbul",
-    line: "SaaS ürünleri, iş akışları ve entegrasyon odaklı platformlar için ölçeklenebilir sistemler tasarlıyor, geliştiriyor ve olgunlaştırıyorum.",
-    availability: "Yeni projelere açık",
-    primary: "Projeni anlat",
-    secondary: "İşlere bak",
-    dragHint: "Ayı sürükleyerek çevirebilirsin",
-  },
-  services: {
-    title: "Neler yaparım",
-    intro: "Arayüz, sistemin görünen yarısıdır. Tek bir ekrandan uçtan uca bir ürüne kadar, tasarım kararlarını ürün mantığı ve teknik gerçeklikle birlikte alıyorum.",
-    items: [
-      { name: "Web uygulaması / SaaS", text: "Yönetim panelleri, kullanıcı yönetimi, abonelik, başvuru ve operasyon ekranları.", deliver: ["Kimlik doğrulama ve yetki", "Veri yoğun tablolar ve formlar", "Çok dilli yapı"] },
-      { name: "Kurumsal site / landing", text: "Hızlı açılan, aranınca bulunan, akılda kalan tanıtım siteleri.", deliver: ["SEO ve performans", "Erişilebilirlik", "Animasyon ve 3D"] },
-      { name: "Mobil uygulama", text: "iOS ve Android için kullanıcı odaklı uygulamalar.", deliver: ["Tek kod tabanı", "Mağaza yayını"] },
-      { name: "Backend / API / entegrasyon", text: "Frontend ve backend sistemleri arasında REST API, kimlik doğrulama ve servis entegrasyonları.", deliver: ["REST API", "Nest.js", "Üçüncü parti servisler"] },
-    ],
-    processTitle: "Nasıl çalışırım",
-    process: [
-      { name: "Ürün arayüzü", text: "Karmaşık iş akışlarını anlaşılır, ölçülebilir ve hızlı arayüzlere çeviriyorum. Çok adımlı formlar, filtrelenebilir tablolar ve yetki tabanlı ekranlar gibi veri yoğun yüzeylerde çalışıyorum. Hedef her zaman aynı: kullanıcının işini en az adımda ve en az tereddütle bitirmesi." },
-      { name: "Sistem düşüncesi", text: "Kimlik doğrulama, ödeme, veri yönetimi ve operasyon ekranlarını tek ürün dili altında birleştiriyorum. Arayüz ile servis katmanı arasındaki sözleşmeyi erken netleştiriyorum." },
-      { name: "Güvenilir teslim", text: "Performans, erişilebilirlik ve sürdürülebilir bileşen yapısını ilk günden ürünün parçası kabul ediyorum. Ertelendiklerinde maliyeti katlanarak büyüyen temel kararlardır." },
-    ],
+    line: "Çağrı merkezleri ve telekom operatörleri için web arayüzleri, günlük yaşam için mobil uygulamalar geliştiriyorum.",
+    primary: "Projelerim",
+    secondary: "Bana yaz",
+    dragHint: "Ay’ı sürükleyerek döndür, tıklayarak evresini değiştir",
+    sound: ["Ses kapalı", "Ses açık"],
+    motion: ["Animasyonu duraklat", "Animasyonu başlat"],
+    explore: "Keşfet",
   },
   work: {
-    title: "Seçili işler",
-    intro: "Gerçek ürünler, gerçek akışlar. Biri telekom operatörlerinin trafiğini yönettiği bir B2B SaaS platformu, diğeri kamu başvurularının dijital ortamda yürütüldüğü bir sistem.",
-    labels: { role: "Rolüm", stack: "Teknik", result: "Sonuç", open: "Detayları aç", close: "Detayları kapat", challenge: "Problem", approach: "Yaklaşım", visit: "Ürünü incele" },
-    items: [
+    title: "Seçili projeler",
+    groups: [
       {
-        slug: "telrics", title: "Telrics", kind: "B2B Telekom SaaS Platformu", href: "https://telrics.com/en",
-        summary: "Telrics, operatörlerin ve entegratörlerin SMS trafiğini yönetip gelire dönüştürdüğü bir B2B SaaS platformu. Ürün, SMPP ile SS7/SIGTRAN dünyasını birbirine bağlayarak mevcut telekom altyapısının IP ağları üzerinde çalışmasını sağlıyor.",
-        role: "Frontend geliştirme", stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "REST API"],
+        title: "Kurumsal projeler",
+        items: [
+          {
+            ...projects.aiconnect,
+            kind: "Çağrı merkezi",
+            role: "Frontend geliştirme",
+            summary: "AIConnect’in çağrı merkezi arayüzünü Next.js ile yenilerken tarayıcı üzerinden çağrı yönetimi, müşteri kayıtları ve canlı raporlama ekranları üzerinde çalıştım.",
+          },
+          {
+            ...projects.telrics,
+            kind: "Telekom",
+            role: "Frontend geliştirme",
+            summary: "Telrics’te operatörlerin SMPP ve SIGTRAN bağlantılarını yönettiği ekranları geliştirdim. SMS teslimat raporları ve ücretlendirme arayüzleri üzerinde çalıştım.",
+          },
+          {
+            ...projects.edevlet,
+            kind: "Dijital başvuru",
+            role: "Frontend geliştirme",
+            summary: "e-Devlet ile entegre çalışan başvuru platformunun kullanıcı arayüzünü geliştirdim. Başvuru adımlarını React ve TypeScript ile oluşturdum ve ekranları REST API üzerinden ilgili servislere bağladım.",
+          },
+        ],
       },
       {
-        slug: "edevlet-onay", title: "eDevlet Onay Medium", kind: "E-Devlet entegrasyonlu dijital başvuru platformu", href: "https://edevletonay.medium.com.tr",
-        summary: "E-devlet entegrasyonlu dijital başvuru platformu.",
-        role: "Frontend geliştirme", stack: ["Next.js", "React", "TypeScript", "REST API"],
+        title: "Kişisel projeler",
+        items: [
+          {
+            ...projects.ayarinda,
+            kind: "Günlük planlama",
+            role: "Tasarım ve geliştirme",
+            alt: "Ayarında’nın günlük plan ve alışkanlık takibi ekranları",
+            summary: "Görevleri, planları ve alışkanlıkları tek bir günlük görünümde topladım. Kayıtları cihazda tutarak hem ajandanın hem de hatırlatıcıların çevrimdışı çalışmasını sağladım.",
+          },
+          {
+            ...projects.kelimo,
+            kind: "Dil öğrenimi",
+            role: "Tasarım ve geliştirme",
+            alt: "Kelimo’nun kelime desteleri ve tekrar kartı ekranları",
+            summary: "Her kelimenin tekrar tarihini kullanıcının hatırlama düzeyine göre belirlemek için FSRS algoritmasını kullandım. Kelimo’ya yapay zekâyla kelime destesi oluşturma özelliği ekledim.",
+          },
+        ],
       },
     ],
   },
   about: {
     title: "Hakkımda",
-    lead: "Arayüz, sistemin görünen yarısıdır.",
+    lead: "İzmir’de yaşayan bir bilgisayar mühendisiyim.",
     body: [
-      "İzmir'den çalışan bir bilgisayar mühendisi ve frontend geliştiriciyim. Uzmanlık alanım, yoğun iş akışı barındıran kurumsal ürünler için ölçeklenebilir kullanıcı arayüzleri kurmak: B2B SaaS panelleri, operasyon ekranları ve entegrasyon odaklı platformlar. Next.js, React ve TypeScript ile çalışıyorum; arayüz katmanının yanında REST API entegrasyonu, kimlik doğrulama akışları, çok dilli yapı ve tasarım sistemi kurulumu üzerinde yoğunlaşıyorum.",
-      "Etkili bir ürün yalnızca iyi görünmez: doğru bilgiyi doğru zamanda verir, işi hızlandırır ve karmaşıklığı arka planda tutar. Bu yüzden tasarım kararlarını ürün mantığı ve teknik gerçeklikle birlikte alıyorum.",
-      "Çalışma biçimim ölçmeye dayanır; bir arayüzün başarısını görünümü kadar yüklenme süresi, hata oranı ve kullanıcının işi kaç adımda bitirdiğiyle de değerlendiririm. Performansı, erişilebilirliği ve sürdürülebilir bileşen yapısını ilk günden ürünün parçası olarak görüyorum.",
+      "Çalışmalarımın büyük kısmı, insanların gün boyu kullandığı operasyon ekranları üzerine. Bir çağrı sırasında müşteri kaydına ulaşmak ya da binlerce satır arasından doğru işlemi bulmak için gereken adımları azaltmaya çalışıyorum.",
+      "Web tarafında Next.js, React ve TypeScript ile çalışıyorum. Çok adımlı formlar, filtrelenebilir tablolar ve yetkiye göre değişen ekranlar geliştiriyorum. Bir ekranı tasarlarken verinin nasıl geleceğini, yüklenirken ne görüneceğini ve işlem yarıda kalırsa kullanıcının nasıl devam edeceğini birlikte düşünüyorum.",
+      "Kendi uygulamalarımda tasarımdan kodlamaya kadar tüm süreci yürütüyorum. Ayarında ve Kelimo’da özellikle çevrimdışı kullanım ve tekrar eden günlük etkileşimler üzerine çalıştım.",
     ],
     facts: [
       { k: "Konum", v: "İzmir, Türkiye" },
       { k: "Eğitim", v: "Bilgisayar Mühendisliği, Çanakkale Onsekiz Mart Üniversitesi" },
-      { k: "Odak", v: "B2B SaaS, operasyonlar, entegrasyonlar" },
+      { k: "Odak", v: "Kurumsal arayüzler ve mobil uygulamalar" },
     ],
     portrait: null,
     portraitNote: "Fotoğraf",
@@ -100,15 +131,15 @@ const tr = {
     stackTitle: "Kullandığım teknolojiler",
     stack: [
       { group: "Programlama dilleri", items: ["JavaScript (ES6+)", "TypeScript", "C#", "Python"] },
-      { group: "Framework ve kütüphaneler", items: ["React.js", "Next.js", "Nest.js", "HTML5", "CSS3"] },
+      { group: "Framework ve kütüphaneler", items: ["React", "Next.js", "React Native", "Expo", "Nest.js"] },
       { group: "Araçlar ve DevOps", items: ["Git", "GitHub", "Docker", "Postman", "DBeaver", "Vite"] },
     ],
     quotesTitle: "Birlikte çalıştıklarım ne diyor",
     quotes: [],
   },
   contact: {
-    title: "Bir sonraki ürününü birlikte netleştirelim",
-    text: "Yeni bir ürün, iyileştirilmesi gereken bir arayüz veya güçlü bir teknik ortaklık için.",
+    title: "İletişim",
+    text: "Projelerim hakkında soru sormak ya da tanışmak için bana yazabilirsin.",
     copy: "Kopyala",
     copied: "Kopyalandı",
     or: "ya da",
@@ -123,11 +154,10 @@ const en = {
   skip: "Skip to content",
   nav: { aria: "Sections", mailLabel: "Send an email" },
   cues: [
-    { id: "intro", code: "Q1", light: "Night", label: "Intro" },
-    { id: "services", code: "Q2", light: "First light", label: "Services" },
-    { id: "work", code: "Q3", light: "Dawn", label: "Work" },
-    { id: "about", code: "Q4", light: "Day", label: "About" },
-    { id: "contact", code: "Q5", light: "Blackout", label: "Contact" },
+    { id: "intro", label: "Intro" },
+    { id: "work", label: "Projects" },
+    { id: "about", label: "About" },
+    { id: "contact", label: "Contact" },
   ],
   hero: {
     role: "Computer engineer",
@@ -136,57 +166,73 @@ const en = {
     localTime: "Local time",
     city: "Izmir",
     timeZone: "Europe/Istanbul",
-    line: "I design, build and evolve scalable systems for SaaS products, operational workflows and integration-led platforms.",
-    availability: "Open to new projects",
-    primary: "Tell me about your project",
-    secondary: "See the work",
-    dragHint: "Drag the moon to turn it",
-  },
-  services: {
-    title: "What I build",
-    intro: "The interface is the visible half of the system. From a single screen to an end-to-end product, I make design decisions alongside product logic and technical reality.",
-    items: [
-      { name: "Web app / SaaS", text: "Admin panels, user management, subscriptions, applications and operations screens.", deliver: ["Authentication and roles", "Data-dense tables and forms", "Multi-language structure"] },
-      { name: "Company site / landing", text: "Fast, findable, memorable marketing sites.", deliver: ["SEO and performance", "Accessibility", "Motion and 3D"] },
-      { name: "Mobile app", text: "User-focused apps for iOS and Android.", deliver: ["One codebase", "Store release"] },
-      { name: "Backend / API / integration", text: "REST APIs, authentication and service integrations between frontend and backend systems.", deliver: ["REST API", "Nest.js", "Third-party services"] },
-    ],
-    processTitle: "How I work",
-    process: [
-      { name: "Product interface", text: "I turn complex workflows into understandable, measurable and fast interfaces. I work on data-dense surfaces: multi-step forms, filterable tables and permission-based screens. The goal never changes: let the user finish the job in the fewest steps and with the least hesitation." },
-      { name: "System thinking", text: "I bring authentication, payments, data management and operational screens together in one product language, and settle the contract between interface and service layer early." },
-      { name: "Reliable delivery", text: "I treat performance, accessibility and sustainable component architecture as part of the product from day one. Their cost compounds every time they are deferred." },
-    ],
+    line: "I build web interfaces for contact centers and telecom operators, and mobile apps for everyday life.",
+    primary: "My projects",
+    secondary: "Email me",
+    dragHint: "Drag the moon to rotate, click to change phase",
+    sound: ["Sound off", "Sound on"],
+    motion: ["Pause animation", "Play animation"],
+    explore: "Explore",
   },
   work: {
-    title: "Selected work",
-    intro: "Real products, real flows. One is a B2B SaaS platform where telecom operators manage their traffic; the other is a system for running public-sector applications online.",
-    labels: { role: "My role", stack: "Stack", result: "Outcome", open: "Open details", close: "Close details", challenge: "Problem", approach: "Approach", visit: "View product" },
-    items: [
+    title: "Selected projects",
+    groups: [
       {
-        slug: "telrics", title: "Telrics", kind: "B2B Telecom SaaS Platform", href: "https://telrics.com/en",
-        summary: "Telrics is a B2B SaaS platform where carriers and integrators manage and monetize SMS traffic. The product bridges SMPP with the SS7/SIGTRAN world, letting existing telecom infrastructure operate over IP networks.",
-        role: "Frontend development", stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "REST API"],
+        title: "Professional work",
+        items: [
+          {
+            ...projects.aiconnect,
+            kind: "Contact center",
+            role: "Frontend development",
+            summary: "I helped rebuild the AIConnect contact center interface in Next.js for its second release. I worked on browser-based calling, customer records and live reporting.",
+          },
+          {
+            ...projects.telrics,
+            kind: "Telecom",
+            role: "Frontend development",
+            summary: "I built the screens carriers use to manage SMPP and SIGTRAN connections in Telrics. I also worked on SMS delivery reports and pricing interfaces.",
+          },
+          {
+            ...projects.edevlet,
+            kind: "Digital applications",
+            role: "Frontend development",
+            summary: "I developed the frontend for an application portal integrated with Türkiye’s e-Devlet system. I built the application steps in React and TypeScript and connected the screens to the platform’s REST API.",
+          },
+        ],
       },
       {
-        slug: "edevlet-onay", title: "eDevlet Onay Medium", kind: "E-government integrated digital application platform", href: "https://edevletonay.medium.com.tr",
-        summary: "An e-government integrated digital application platform.",
-        role: "Frontend development", stack: ["Next.js", "React", "TypeScript", "REST API"],
+        title: "Personal projects",
+        items: [
+          {
+            ...projects.ayarinda,
+            kind: "Daily planning",
+            role: "Design and development",
+            alt: "Daily planning and habit tracking screens in Ayarında",
+            summary: "I combined tasks, plans and habits in a single daily view in Ayarında. I built reminders with local notifications and stored records on the device so the app works offline.",
+          },
+          {
+            ...projects.kelimo,
+            kind: "Language learning",
+            role: "Design and development",
+            alt: "Vocabulary decks and a review card in Kelimo",
+            summary: "I built Kelimo to schedule each word’s next review based on how easily the learner recalls it. I integrated the FSRS scheduling algorithm into the flashcard flow and added AI-assisted deck creation.",
+          },
+        ],
       },
     ],
   },
   about: {
     title: "About",
-    lead: "The interface is the visible half of the system.",
+    lead: "I’m a computer engineer based in Izmir, Türkiye.",
     body: [
-      "I'm a computer engineer and frontend developer working from Izmir, Turkey. My specialisation is building scalable user interfaces for enterprise products with dense workflows: B2B SaaS dashboards, operations screens and integration-led platforms. I work with Next.js, React and TypeScript, and alongside the interface layer I focus on REST API integration, authentication flows, multi-language structure and design-system setup.",
-      "An effective product does more than look good: it delivers the right information at the right moment, speeds up work and keeps complexity in the background. That is why I make design decisions alongside product logic and technical reality.",
-      "My practice is measurement-led: I judge an interface by its load time, its error rate and how many steps a user needs to finish the job. I treat performance, accessibility and sustainable component architecture as part of the product from day one.",
+      "Most of my work is on interfaces that operations teams use throughout the day. I look for ways to shorten the path to a customer record during a call or to the right transaction among thousands of rows.",
+      "I use Next.js, React and TypeScript to build multi-step forms, filterable tables and role-based screens. When designing a screen, I think through how data arrives, what people see while it loads and how they can pick up where they left off if something fails.",
+      "I take my personal apps from design through implementation. With Ayarında and Kelimo, I’ve focused on offline use and the small interactions people repeat every day.",
     ],
     facts: [
       { k: "Based in", v: "Izmir, Turkey" },
       { k: "Education", v: "Computer Engineering, Çanakkale Onsekiz Mart University" },
-      { k: "Focus", v: "B2B SaaS, operations, integrations" },
+      { k: "Focus", v: "Enterprise interfaces and mobile apps" },
     ],
     portrait: null,
     portraitNote: "Photo",
@@ -196,15 +242,15 @@ const en = {
     stackTitle: "Technologies I use",
     stack: [
       { group: "Programming languages", items: ["JavaScript (ES6+)", "TypeScript", "C#", "Python"] },
-      { group: "Frameworks and libraries", items: ["React.js", "Next.js", "Nest.js", "HTML5", "CSS3"] },
+      { group: "Frameworks and libraries", items: ["React", "Next.js", "React Native", "Expo", "Nest.js"] },
       { group: "Tools and DevOps", items: ["Git", "GitHub", "Docker", "Postman", "DBeaver", "Vite"] },
     ],
     quotesTitle: "What clients say",
     quotes: [],
   },
   contact: {
-    title: "Let's bring your next product into focus",
-    text: "For a new product, an interface that needs improving, or a strong technical partnership.",
+    title: "Get in touch",
+    text: "Feel free to email me about a project or just to say hello.",
     copy: "Copy",
     copied: "Copied",
     or: "or",

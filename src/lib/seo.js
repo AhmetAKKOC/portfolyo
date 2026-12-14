@@ -29,17 +29,17 @@ const META = {
   tr: {
     title: "Ahmet Akkoç | Bilgisayar Mühendisi & Frontend Developer",
     description:
-      "İzmir'de çalışan bilgisayar mühendisi Ahmet Akkoç. B2B SaaS ve operasyon panelleri için Next.js, React ve TypeScript ile arayüz geliştiriyorum.",
+      "Bilgisayar mühendisi Ahmet Akkoç’un portfolyosu. AIConnect V2, Telrics ve eDevlet Onay Medium’daki çalışmalarım ve mobil uygulamalarım Ayarında ile Kelimo.",
     ogDescription:
-      "B2B SaaS, e-devlet entegrasyonu ve operasyon panelleri için Next.js, React ve TypeScript ile arayüz geliştiren bilgisayar mühendisi.",
+      "Çağrı merkezi, telekom ve dijital başvuru projelerinde geliştirdiğim arayüzler ve kendi mobil uygulamalarım.",
     imageAlt: "Ahmet Akkoç - Bilgisayar Mühendisi & Frontend Developer",
   },
   en: {
     title: "Ahmet Akkoç | Computer Engineer & Frontend Developer",
     description:
-      "Ahmet Akkoç, computer engineer in Izmir, Turkey. I build B2B SaaS and operations interfaces with Next.js, React and TypeScript.",
+      "Computer engineer Ahmet Akkoç’s portfolio. My work on AIConnect V2, Telrics and eDevlet Onay Medium, and my mobile apps Ayarında and Kelimo.",
     ogDescription:
-      "Computer engineer building interfaces for B2B SaaS, e-government integrations and operational dashboards with Next.js, React and TypeScript.",
+      "My work on contact center, telecom and digital application interfaces, alongside my personal mobile apps.",
     imageAlt: "Ahmet Akkoç - Computer Engineer & Frontend Developer",
   },
 };
@@ -53,6 +53,7 @@ const META = {
  */
 export function buildMetadata(locale = DEFAULT_LOCALE) {
   const meta = META[locale] ?? META[DEFAULT_LOCALE];
+  const preview = locale === "en" ? "/orbit-en.jpg" : "/orbit-tr.jpg";
   const { ogLocale, path } = LOCALES[locale] ?? LOCALES[DEFAULT_LOCALE];
 
   return {
@@ -83,7 +84,7 @@ export function buildMetadata(locale = DEFAULT_LOCALE) {
         : {}),
       images: [
         {
-          url: "/og.jpg",
+          url: preview,
           width: 1200,
           height: 630,
           alt: meta.imageAlt,
@@ -94,7 +95,7 @@ export function buildMetadata(locale = DEFAULT_LOCALE) {
       card: "summary_large_image",
       title: meta.title,
       description: meta.ogDescription,
-      images: ["/og.jpg"],
+      images: [preview],
     },
     icons: {
       icon: [{ url: "/favicon.png", type: "image/png" }],
