@@ -1,6 +1,7 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import { site } from "@/content/site";
-import { CopyEmail, CueNav, JumpLink, LocalTime, MoonDrag, Stage } from "./client";
+import { CopyEmail, Navigation, LocalTime, Sky } from "./client";
 
 const Arrow = () => (
   <svg className="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -9,7 +10,7 @@ const Arrow = () => (
 );
 const External = () => (
   <svg className="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-    <path d="M5 11 11 5M6 5h5v5" />
+    <path d="M2.5 13.5 13 3M3.5 3H13v9.5" />
   </svg>
 );
 const Down = () => (
@@ -30,142 +31,124 @@ function AboutText({ c }) {
   );
 }
 
+// Native radio selection keeps the project switcher keyboard-accessible before hydration.
+function ProjectGallery({ work }) {
+  return (
+    <div className="project-gallery" role="radiogroup" aria-labelledby="work-title">
+      {work.groups.map((group, groupIndex) => (
+        <Fragment key={group.title}>
+          <h3 className="project-group">{group.title}</h3>
+          {group.items.map((project, index) => (
+            <Fragment key={project.slug}>
+              <input
+                className="project-select"
+                type="radio"
+                name="project"
+                id={`select-${project.slug}`}
+                aria-controls={`p-${project.slug}`}
+                defaultChecked={groupIndex === 0 && index === 0}
+              />
+              <label className="project-choice" htmlFor={`select-${project.slug}`} id={`name-${project.slug}`}>
+                {project.title}
+                <Arrow />
+              </label>
+              <article className="project" id={`p-${project.slug}`} aria-labelledby={`name-${project.slug}`}>
+                {project.screens ? (
+                  <div className={`project-media screens ${project.slug}`} role="img" aria-label={project.alt}>
+                    {project.screens.map(src => (
+                      <Image key={src} src={src} alt="" width={320} height={696} unoptimized />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="project-media">
+                    <Image src={project.image} alt="" fill unoptimized />
+                  </div>
+                )}
+                <div className="project-caption">
+                  <h4>{project.kind}</h4>
+                  <span>{project.role}</span>
+                </div>
+                <p className="project-summary">{project.summary}</p>
+                <div className="project-notes">
+                  <p>{project.stack.join(" · ")}</p>
+                  {project.href && (
+                    <a href={project.href} target="_blank" rel="noopener">
+                      {new URL(project.href).hostname}<External />
+                    </a>
+                  )}
+                </div>
+              </article>
+            </Fragment>
+          ))}
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
 export function Site({ locale }) {
   const c = site[locale];
-  const [qIntro, qServices, qWork, qAbout, qContact] = c.cues;
+  const [qIntro, qWork, qAbout, qContact] = c.cues;
   const mailto = `mailto:${c.email}`;
 
   return (
     <>
       <a className="skip" href="#main">{c.skip}</a>
-      <Stage />
-
       <header className="masthead">
-        <a className="mark" href={locale === "tr" ? "/" : "/en"}>{c.name}</a>
+        <a className="mark" href={`#${qIntro.id}`}>
+          <svg viewBox="0 0 52 32" fill="currentColor" aria-hidden="true">
+            <path d="M0 30 15 2h6L6 30zm11 0L26 2h6L17 30zm11 0L37 2l15 28h-7l-8-16-8 16z"/>
+          </svg>
+          {c.name}
+        </a>
+        <Navigation cues={c.cues.slice(1)} label={c.nav.aria} />
         <div className="masthead-end">
+          {c.social.map((s) => <a className="profile-link" key={s.label} href={s.href} rel="me noopener" target="_blank">{s.label}<External /></a>)}
           <a className="lang" href={c.otherLocale.href} hrefLang={c.otherLocale.lang} lang={c.otherLocale.lang}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
+            </svg>
             {c.otherLocale.label}
           </a>
-          <a className="pill" href={mailto} aria-label={`${c.nav.mailLabel}: ${c.email}`}>{c.email}</a>
         </div>
       </header>
 
       <main id="main">
-        {/* Q1 · night */}
-        <section id={qIntro.id} data-cue="0" className="cue-band hero" aria-labelledby="hero-title">
-          <MoonDrag hint={c.hero.dragHint}>
-            <div className="hero-copy">
-              <h1 id="hero-title" className="hero-title">
-                <span className="hero-sign">{c.name}</span>
-                <span className="hero-kicker">{c.hero.role}</span>
-                <span className="hero-role">
-                  {c.hero.title.map((w, i) => <span key={w} className={i === c.hero.accent ? "hero-accent" : undefined}>{w}</span>)}
-                </span>
-              </h1>
-              <p className="hero-line">{c.hero.line}</p>
-              <div className="hero-actions">
-                <a className="btn btn-solid" href={mailto}>{c.hero.primary}<Arrow /></a>
-                <JumpLink to={qWork.id} className="btn btn-quiet">{c.hero.secondary}<Down /></JumpLink>
-              </div>
-            </div>
-            <div className="hero-meta">
-              <p className="meta-cell">
-                <span className="meta-k">{c.hero.localTime}</span>
-                <span className="meta-v"><LocalTime zone={c.hero.timeZone} locale={locale} city={c.hero.city} /></span>
-              </p>
-              <ul className="meta-cell meta-social">
-                {c.social.map((s) => <li key={s.label}><a href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>)}
-              </ul>
-              <p className="meta-cell meta-end status"><i aria-hidden="true" />{c.hero.availability}</p>
-            </div>
-          </MoonDrag>
-        </section>
-
-        {/* Q2 · first light */}
-        <section id={qServices.id} data-cue="1" className="cue-band services" aria-labelledby="services-title">
-          <div className="wrap">
-            <header className="band-head">
-              <h2 id="services-title" className="display">{c.services.title}</h2>
-              <p className="lede">{c.services.intro}</p>
-            </header>
-            <ol className="service-list">
-              {c.services.items.map((s) => (
-                <li key={s.name} className="service">
-                  <h3>{s.name}</h3>
-                  <p className="service-text">{s.text}</p>
-                  <ul className="deliver">{s.deliver.map((d) => <li key={d}>{d}</li>)}</ul>
-                  {s.span && <p className="span"><span>{c.services.spanLabel}</span>{s.span}</p>}
-                </li>
+        <section id={qIntro.id} className="hero" aria-labelledby="hero-title">
+          <Sky hero={c.hero} />
+          <div className="hero-copy">
+            <p className="hero-kicker">{c.hero.role}</p>
+            <h1 id="hero-title">
+              {c.hero.title.map((w, i) => (
+                <span key={w} className={i === c.hero.accent ? "hero-accent" : undefined}>{w} </span>
               ))}
-            </ol>
-
-            <h3 className="subhead">{c.services.processTitle}</h3>
-            <ol className="process">
-              {c.services.process.map((p, i) => (
-                <li key={p.name}>
-                  <span className="process-step">{String(i + 1).padStart(2, "0")}</span>
-                  <h4>{p.name}</h4>
-                  <p>{p.text}</p>
-                </li>
-              ))}
-            </ol>
+            </h1>
+            <p className="hero-line">{c.hero.line}</p>
+            <div className="hero-actions">
+              <a className="btn btn-solid" href={`#${qWork.id}`}>{c.hero.primary}<Down /></a>
+              <a href={mailto} className="btn btn-quiet">{c.hero.secondary}<External /></a>
+            </div>
           </div>
+          <div className="hero-meta">
+            <div className="local" title={c.hero.localTime}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+              </svg>
+              <LocalTime zone={c.hero.timeZone} locale={locale} city={c.hero.city} />
+            </div>
+          </div>
+          <a className="explore" href={`#${qWork.id}`}>{c.hero.explore}<Down /></a>
         </section>
 
-        {/* Q3 · dawn */}
-        <section id={qWork.id} data-cue="2" className="cue-band work" aria-labelledby="work-title">
+        <section id={qWork.id} className="cue-band work" aria-labelledby="work-title">
           <div className="wrap">
-            <header className="band-head">
-              <h2 id="work-title" className="display">{c.work.title}</h2>
-              <p className="lede">{c.work.intro}</p>
-            </header>
-          </div>
-          <div className="work-list">
-            {c.work.items.map((w, i) => (
-              <article key={w.slug} className="project" aria-labelledby={`p-${w.slug}`}>
-                <div className="project-media">
-                  {w.image ? (
-                    <Image src={w.image} alt={w.alt} width={1600} height={1000} sizes="(max-width: 900px) 100vw, 58vw" priority={i === 0} />
-                  ) : (
-                    <div className="plate" aria-hidden="true">
-                      <span className="plate-num num">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="plate-title" lang={w.titleLang ?? "en"}>{w.title}</span>
-                      {w.href && <span className="plate-site">{new URL(w.href).hostname.replace(/^www\./, "")}</span>}
-                    </div>
-                  )}
-                </div>
-                <div className="project-body">
-                  <h3 id={`p-${w.slug}`} className="project-title" lang={w.titleLang ?? "en"}>{w.title}</h3>
-                  <p className="project-meta"><span>{w.kind}</span>{w.year && <span className="num">{w.year}</span>}</p>
-                  <p className="project-summary">{w.summary}</p>
-                  <dl className="facts">
-                    <div><dt>{c.work.labels.role}</dt><dd>{w.role}</dd></div>
-                    <div><dt>{c.work.labels.stack}</dt><dd>{w.stack.join(" · ")}</dd></div>
-                    {w.result && <div><dt>{c.work.labels.result}</dt><dd>{w.result}</dd></div>}
-                  </dl>
-                  {w.href && (
-                    <a className="btn btn-line project-link" href={w.href} target="_blank" rel="noopener">{c.work.labels.visit}<External /></a>
-                  )}
-                  {w.challenge && <details className="more">
-                    <summary>
-                      <span className="when-closed">{c.work.labels.open}</span>
-                      <span className="when-open">{c.work.labels.close}</span>
-                    </summary>
-                    <dl className="facts">
-                      <div><dt>{c.work.labels.challenge}</dt><dd>{w.challenge}</dd></div>
-                      <div><dt>{c.work.labels.approach}</dt><dd>{w.approach}</dd></div>
-                    </dl>
-                    {w.client && <p className="client">{w.client}</p>}
-                  </details>}
-                </div>
-              </article>
-            ))}
-            {c.work.sampleNote && <p className="wrap sample-note">{c.work.sampleNote}</p>}
+            <h2 id="work-title" className="display">{c.work.title}</h2>
+            <ProjectGallery work={c.work} />
           </div>
         </section>
 
-        {/* Q4 · day */}
-        <section id={qAbout.id} data-cue="3" className="cue-band about" aria-labelledby="about-title">
+        <section id={qAbout.id} className="cue-band about" aria-labelledby="about-title">
+          <span className="legacy-anchor" id={locale === "tr" ? "hizmetler" : "services"} aria-hidden="true" />
           <div className="wrap">
             {c.about.portrait ? (
               <div className="about-grid">
@@ -231,8 +214,8 @@ export function Site({ locale }) {
           </div>
         </section>
 
-        {/* Q5 · blackout, curtain call */}
-        <section id={qContact.id} data-cue="4" className="cue-band contact" aria-labelledby="contact-title">
+        <section id={qContact.id} className="cue-band contact" aria-labelledby="contact-title">
+          <div className="landscape" aria-hidden="true" />
           <div className="wrap contact-inner">
             <h2 id="contact-title" className="contact-title">{c.contact.title}</h2>
             <p className="contact-text">{c.contact.text}</p>
@@ -247,14 +230,12 @@ export function Site({ locale }) {
             </ul>
           </div>
           <footer className="wrap footer">
-            <p>© 2026 {c.name}</p>
+            <a href={`#${qIntro.id}`}>↑ &nbsp; © 2026 {c.name}</a>
             {c.footer.sample && <p>{c.footer.sample}</p>}
             <p>{c.footer.moon}</p>
           </footer>
         </section>
       </main>
-
-      <CueNav cues={c.cues} label={c.nav.aria} />
     </>
   );
 }

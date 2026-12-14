@@ -7,7 +7,7 @@ export const skills = [
   {
     title: "Frameworkler & Kütüphaneler",
     translations: { en: { title: "Frameworks & Libraries" } },
-    items: ["React.js", "Next.js", "Nest.js", "HTML5", "CSS3"],
+    items: ["React", "Next.js", "React Native", "Expo", "Nest.js"],
   },
   {
     title: "Araçlar & DevOps",

@@ -1,5 +1,7 @@
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  // Keep the local development badge clear of the hero controls on small screens.
+  devIndicators: false,
   turbopack: {
     root: __dirname,
   },
